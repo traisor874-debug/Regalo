@@ -194,28 +194,61 @@ linear-gradient(180deg,#101827 0%,#25384a 43%,#6c7b82 68%,#d9d3c7 100%)!importan
 [data-step="2"] .photo{height:38dvh!important}
 [data-step="3"] .reason{min-height:68px!important}
 }
+
+/* Canva artwork: use the actual exported 9:16 scenes as full-bleed page art */
+.screen{background-position:center;background-size:cover;background-repeat:no-repeat}
+.cover{background-image:url('fotos/portada.png')!important}
+[data-step="1"]{background-image:url('fotos/carta.png')!important}
+[data-step="2"]{background-image:url('fotos/mi-amor.png')!important}
+[data-step="3"]{background-image:url('fotos/recuerdos.png')!important}
+[data-step="4"]{background-image:url('fotos/razones.png')!important}
+[data-step="5"]{background-image:url('fotos/futuro.png')!important}
+[data-step="6"]{background-image:url('fotos/regalo.png')!important}
+[data-step="7"]{background-image:url('fotos/revelacion.png')!important}
+[data-step="8"]{background-image:url('fotos/cierre.png')!important}
+.screen:before,.screen:after{display:none!important}
+.screen.active{padding:0!important;display:block!important}
+.screen .card{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;pointer-events:none!important}
+.screen .card:before,.screen .card:after{display:none!important}
+.screen .card>*{display:none!important}
+.screen .card .btn{display:block!important;position:absolute!important;left:50%!important;bottom:8.2%!important;transform:translateX(-50%)!important;margin:0!important;min-width:190px!important;min-height:48px!important;opacity:0!important;pointer-events:auto!important}
+.screen .card .btn:focus-visible{opacity:1!important;outline:3px solid #e6c77f!important}
+.screen .card .btn:hover{transform:translateX(-50%)!important}
+[data-step="0"] .card .btn{bottom:8.2%!important}
+[data-step="1"] .card .btn{bottom:8.2%!important}
+[data-step="2"] .card .btn{bottom:8.2%!important}
+[data-step="3"] .card .btn{bottom:8.2%!important}
+[data-step="4"] .card .btn{bottom:8.2%!important}
+[data-step="5"] .card .btn{bottom:8.2%!important}
+[data-step="6"] .card .btn{bottom:8.2%!important}
+[data-step="7"] .card .btn{bottom:8.2%!important}
+[data-step="8"] .card .btn{bottom:8.2%!important}
+.navbottom{display:none!important}
+#giftbox,#giftReveal,#reveal{display:none!important}
+@media(max-width:600px){.screen{background-size:100% 100%!important}.screen .card .btn{bottom:8%!important;min-width:170px!important}}
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
 <div class="app">
-<div class="topline"><div class="brand"><span class="brandmark">✦</span> Una Navidad para ti</div><div class="counter" id="counter">01 / 06</div></div>
+<div class="topline"><div class="brand"><span class="brandmark">✦</span> Una Navidad para ti</div><div class="counter" id="counter">01 / 09</div></div>
 <div class="progress"><span id="progress"></span></div>
 <main>
 <section class="screen active cover" data-step="0"><div class="card"><div class="kicker">PARA TI, CON TODO MI AMOR</div><div class="orn">✧ ❄ ♡ ❄ ✧</div><div class="stamp">♥</div><h1>Una carta<br><span>para ti.</span></h1><p>Esta Navidad quería regalarte algo diferente… así que preparé un pequeño recorrido con algunas cositas que quiero compartir contigo.</p><div class="rule"></div><button class="btn" data-next>Desatar el moño ✧</button><p class="small">Tómate tu tiempo. Hay una sorpresa al final.</p></div></section>
 <section class="screen" data-step="1"><div class="card"><div class="kicker">Primero, unas palabras para ti</div><div class="envelope"></div><h2>Una carta<br>desde el corazón</h2><div class="letter"><p>Quiero que sepas lo mucho que te quiero y lo feliz que me hace compartir mi vida contigo. Aunque a veces no podamos vernos tan seguido como quisiéramos, disfruto muchísimo cada momento que tenemos juntos.</p><p>Atesoro nuestros días, nuestras risas, las pláticas, las ocurrencias y hasta esos ratitos sencillos que quizá parecen cualquier cosa, pero que para mí significan muchísimo.</p><p>Me encanta todo lo que hemos ido construyendo, nuestra historia y la oportunidad de seguir creando recuerdos contigo. Gracias por ser tú, por estar y por hacer tan bonitos muchos de mis días.</p><p>Ojalá esta Navidad sea una más de tantas que podamos compartir. Y que nos espere un futuro lleno de momentos que todavía no imaginamos.</p></div><div class="actions"><button class="btn" data-next>Abrir nuestros recuerdos</button></div></div></section>
-<section class="screen" data-step="2"><div class="card"><div class="kicker">Momentos que guardo con cariño</div><h2>Nuestros recuerdos</h2><p class="small">Pequeños pedacitos de nuestra historia. Toca una foto para verla mejor.</p><div class="gallery" id="gallery" aria-live="polite"></div><div class="film-controls"><button id="filmPrev" aria-label="Foto anterior">‹</button><span class="film-count" id="filmCount">01 / 09</span><button id="filmNext" aria-label="Foto siguiente">›</button></div><div class="actions"><button class="btn" data-next>Seguir descubriendo</button></div></div></section>
+<section class="screen" data-step="2"><div class="card"><button class="btn" data-next>Continuar</button></div></section>
+<section class="screen" data-step="6"><div class="card"><div class="kicker">Momentos que guardo con cariño</div><h2>Nuestros recuerdos</h2><p class="small">Pequeños pedacitos de nuestra historia. Toca una foto para verla mejor.</p><div class="gallery" id="gallery" aria-live="polite"></div><div class="film-controls"><button id="filmPrev" aria-label="Foto anterior">‹</button><span class="film-count" id="filmCount">01 / 09</span><button id="filmNext" aria-label="Foto siguiente">›</button></div><div class="actions"><button class="btn" data-next>Seguir descubriendo</button></div></div></section>
 <section class="screen" data-step="3"><div class="card"><div class="kicker">Por si alguna vez lo olvidas</div><h2>Razones para quererte</h2><p class="small">Hay muchas más, pero aquí te dejo algunas. Abre cada corazón.</p><div class="reason-grid" id="reasons"></div><div class="actions"><button class="btn" data-next>Lo que aún nos espera</button></div></div></section>
 <section class="screen" data-step="4"><div class="card"><div class="kicker">Nuestra historia todavía continúa</div><div class="orn">✧ ♡ ✧</div><h2>Por todo lo que viene</h2><p>Quiero seguir conociendo lugares contigo, probar cosas nuevas, reírnos por cualquier tontería y acumular recuerdos que un día miremos con una sonrisa.</p><p>Quiero más tardes juntos, más abrazos, más conversaciones que se alargan y más momentos simples que terminan siendo nuestros favoritos.</p><p>No sé exactamente qué nos espera, pero sí sé que me emociona pensar en todo lo que todavía podemos vivir y construir juntos.</p><div class="rule"></div><button class="btn" data-next>Hay algo debajo del árbol 🎁</button></div></section>
 <section class="screen" data-step="5"><div class="card"><div class="kicker">Y ahora sí…</div><h2>Tu regalito de Navidad</h2><p>Bueno, tampoco quería ponerme tan sentimental y dejarte sin tu regalito JAJAJA. También quería consentirte un poquito esta Navidad, así que preparé algo para ti.</p><div class="giftbox" id="giftbox" role="img" aria-label="Regalo de Navidad"><i class="bow"></i><i class="lid"></i><i class="base"></i><i class="ribbon"></i></div><button class="btn" id="reveal">Descubrir mi regalo 🎁</button><div id="giftReveal"><div class="kicker">Con muchísimo cariño, para ti</div><div class="amount">$3,000</div><div class="kicker">Pesos mexicanos</div><p>Para que te compres algo bonito, te des un gustito o simplemente lo disfrutes como quieras. No necesitas una ocasión especial para merecer algo bonito.</p><p>Te quiero mucho, bonita. Feliz Navidad. ❤️</p></div></div></section>
 </main>
-<div class="navbottom"><button id="prev" disabled>← Anterior</button><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><button id="next" disabled>Siguiente →</button></div>
+<div class="navbottom"><button id="prev" disabled>← Anterior</button><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="next" disabled>Siguiente →</button></div>
 <div class="footer">HECHO CON AMOR · FELIZ NAVIDAD ♥</div>
 </div>
 <div class="lightbox" id="lightbox"><img alt="Recuerdo ampliado"></div>
 <script>
 const screens=[...document.querySelectorAll('.screen')];let step=0;let giftOpened=false;
 const dots=[...document.querySelectorAll('.dots i')];
-function show(n){step=Math.max(0,Math.min(screens.length-1,n));screens.forEach((s,i)=>s.classList.toggle('active',i===step));dots.forEach((d,i)=>d.classList.toggle('on',i===step));document.getElementById('counter').textContent=String(step+1).padStart(2,'0')+' / 06';document.getElementById('progress').style.width=((step+1)/6*100)+'%';document.getElementById('prev').disabled=step===0;document.getElementById('next').disabled=step===5;document.getElementById('next').textContent=step===4?'Ver el regalo →':'Siguiente →';window.scrollTo({top:0,behavior:'smooth'});}
+function show(n){step=Math.max(0,Math.min(screens.length-1,n));screens.forEach((s,i)=>s.classList.toggle('active',i===step));dots.forEach((d,i)=>d.classList.toggle('on',i===step));document.getElementById('counter').textContent=String(step+1).padStart(2,'0')+' / 09';document.getElementById('progress').style.width=((step+1)/9*100)+'%';document.getElementById('prev').disabled=step===0;document.getElementById('next').disabled=step===8;document.getElementById('next').textContent=step===7?'Ver el cierre →':'Siguiente →';window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(step+1)));document.getElementById('prev').addEventListener('click',()=>show(step-1));document.getElementById('next').addEventListener('click',()=>show(step+1));
 const files=['foto-01.jpg','foto-02.jpg','Foto-03.jpg','foto-04.jpg','foto-05.jpg','foto-06.jpg','foto-08.jpg','foto-09.jpg','foto-10.jpg'];const gallery=document.getElementById('gallery');let filmIndex=0;
 files.forEach((file,i)=>{const b=document.createElement('button');b.className='photo'+(i===0?' current':'');const img=document.createElement('img');img.src='fotos/'+file;img.alt='Recuerdo '+(i+1);img.loading=i<2?'eager':'lazy';b.appendChild(img);b.addEventListener('click',()=>{document.querySelector('#lightbox img').src=img.src;document.getElementById('lightbox').style.display='grid'});gallery.appendChild(b)});
