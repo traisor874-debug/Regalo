@@ -28,6 +28,116 @@ main{width:min(900px,100%);flex:1;display:grid;place-items:center;position:relat
 .lightbox{display:none;position:fixed;inset:0;background:#07150feF;z-index:20;place-items:center;padding:20px;cursor:zoom-out}.lightbox img{max-width:94vw;max-height:88vh;border:7px solid #fff8ed;box-shadow:0 0 50px #0008}
 @media(max-width:520px){.app{padding:55px 13px 15px}.topline{font-size:9px;margin-bottom:14px}.card{padding:35px 22px}.gallery{gap:7px}.photo{padding:7px 7px 30px}.reason-grid{gap:8px}.reason{min-height:95px;padding:10px}.navbottom{gap:9px}.navbottom button{font-size:9px}}
 @media(max-height:720px){.app{padding-top:53px}.card{padding-top:30px;padding-bottom:30px}.gallery{max-height:38vh}.photo{aspect-ratio:1/1}.reason{min-height:82px}.footer{padding-top:8px}}
+
+/* Full-screen illustrated Christmas scenes */
+html,body{height:100%;overflow:hidden}
+body{background:#160b10}
+body:before{opacity:.13;background-size:52px 52px}
+.app{height:100svh;min-height:100svh;padding:0;display:grid;grid-template-rows:0 1fr 0;gap:0;overflow:hidden}
+.topline,.progress,.footer{display:none}
+main{width:100%;height:100svh;min-height:0;display:grid;place-items:stretch;overflow:hidden}
+.screen{width:100%;height:100%;min-height:100svh;position:relative;overflow:hidden;display:none;grid-area:1/1}
+.screen.active{display:grid;place-items:center;padding:clamp(24px,5vw,72px);animation:sceneIn .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sceneIn{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+.screen:before{content:"";position:absolute;inset:0;z-index:-2}
+.screen:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:radial-gradient(ellipse at 50% 48%,transparent 25%,#09070b9c 100%)}
+.screen .card{z-index:1}
+.card{width:min(560px,100%);max-height:calc(100svh - 52px);overflow:auto;padding:clamp(25px,4vw,48px);background:linear-gradient(135deg,#f3e4c9,#e7d1ad 55%,#f4e6cd);border:1px solid #d8b979;box-shadow:0 28px 90px #0806099c;color:#4a3028}
+.card:before{inset:12px;border:1px solid #a77d4c88}
+.card:after{height:3px;background:#9b3344}
+.kicker{color:#49634b}
+h1,h2{color:#72283a}
+h1{font-size:clamp(52px,8vw,84px)}
+h2{font-size:clamp(40px,6vw,59px)}
+p{color:#4c382f}
+.btn{background:#8c2d42;border:1px solid #d7b36c;box-shadow:0 8px 22px #37111c55}
+.navbottom{position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);margin:0;padding:5px 15px;border-radius:30px;background:#160b10a8;backdrop-filter:blur(8px);gap:20px}
+.navbottom button{color:#f6e7c7}
+.dots i{width:6px;height:6px}
+.lights{height:52px;z-index:8}
+.bulb{width:8px;height:11px}
+.cover:before{background:linear-gradient(180deg,#11172933,#100c16aa),radial-gradient(ellipse at 74% 43%,#f6bd70 0 2%,transparent 13%),linear-gradient(180deg,#17243a 0%,#34475a 52%,#d6c3a0 53%,#f0e6d4 100%)}
+.cover .card{background:linear-gradient(145deg,#f5e5c9ed,#e5cba5ed);max-width:520px}
+.cover .card:after{display:none}
+.cover .stamp{background:#fff7e8}
+.cover h1{font-size:clamp(58px,9vw,92px)}
+.cover .card:before{inset:13px;border:1px solid #a77b4c}
+.cover:after{background:linear-gradient(180deg,#080c19aa 0%,transparent 24%,#0b0a13aa 100%)}
+.cover .card:before{box-shadow:inset 0 0 0 5px #f4e5c7}
+.cover .card{position:relative}
+.cover .card:after{content:"";display:block;position:absolute;top:auto;bottom:-2px;left:50%;width:130px;height:5px;background:#8c2d42}
+.cover .card .kicker{color:#596a4b}
+.cover .card h1 span{color:#345644}
+.cover .card .orn{color:#a77b42}
+.cover .card:before{pointer-events:none}
+.cover .card:after{transform:translateX(-50%)}
+.cover .card{border-radius:2px}
+.cover .card .stamp{border-color:#bd9b5e}
+.cover .card .stamp:after{border-color:#bd9b5e}
+.cover .card .small{color:#806c57}
+.cover .card .btn{background:#76283b}
+.cover .card .btn:hover{background:#254b3b}
+.cover:before{background-image:radial-gradient(ellipse at 77% 56%,#f3c47b 0 1.5%,#eab66c33 2%,transparent 16%),linear-gradient(180deg,#121a2a 0%,#34465a 47%,#7d8790 48%,#d5d0c4 66%,#f2eadc 100%)}
+.cover:after{background:linear-gradient(180deg,#080b18aa,transparent 35%,#10101b66)}
+.cover .card{transform:translateY(3vh)}
+.cover .card:before{border-style:double}
+.cover .card .stamp{font-size:28px}
+.cover .card .rule{background:#b28b52}
+.cover .card p{max-width:420px}
+.cover .card .orn{margin:12px}
+.cover .card h1{margin-top:6px}
+.cover .card:after{display:none}
+.cover .card .btn{padding:16px 28px}
+.cover .card .btn:after{content:"  ♡"}
+.cover .card .small{margin-bottom:0}
+.cover .card .kicker{letter-spacing:.27em}
+.cover .card{backdrop-filter:blur(2px)}
+/* snowy fir silhouettes and warm cabin glow */
+.cover .card:before{background:linear-gradient(135deg,transparent 0 72%,#6b49301a 72% 73%,transparent 73%);z-index:-1}
+.cover .card{isolation:isolate}
+.cover .card:after{z-index:2}
+[data-step="1"]:before{background:radial-gradient(ellipse at 50% 50%,#b18b69 0 2%,transparent 28%),linear-gradient(135deg,#192e28,#0d1918 70%,#25131b)}
+[data-step="1"] .card{background:linear-gradient(145deg,#d8bd91,#f0dfc0 35%,#d8bd91);max-width:650px}
+[data-step="1"] .card:before{border:1px dashed #98734e}
+[data-step="1"] .envelope{width:142px;height:100px;background:#c9a879}
+[data-step="1"] .letter p{font-size:clamp(17px,2vw,21px);line-height:1.43}
+[data-step="2"]:before{background:radial-gradient(ellipse at 50% 48%,#385b48,#142a24 68%,#0b1917)}
+[data-step="2"] .card{background:transparent;border:0;box-shadow:none;color:#f4e4c7;overflow:visible}
+[data-step="2"] .card:before{display:none}
+[data-step="2"] h2,[data-step="2"] p{color:#f4e4c7}
+[data-step="2"] .kicker{color:#dfc38a}
+[data-step="2"] .photo{width:min(340px,65vw);height:min(48svh,440px);aspect-ratio:3/4;padding:11px 11px 42px;background:#f4e6cb;border:1px solid #b99660;box-shadow:0 25px 50px #0008}
+[data-step="2"] .photo img{filter:saturate(.9)}
+[data-step="2"] .film-controls button{background:#f4e6cb}
+[data-step="2"] .film-count{color:#f4e6cb}
+[data-step="2"] .btn{background:#6f2838}
+[data-step="3"]:before{background:radial-gradient(ellipse at 50% 50%,#6a4036,#24151a 72%,#100b12)}
+[data-step="3"] .card{background:transparent;border:0;box-shadow:none}
+[data-step="3"] .card:before{display:none}
+[data-step="3"] h2,[data-step="3"] p{color:#f4e5cf}
+[data-step="3"] .kicker{color:#dfbd7c}
+[data-step="3"] .reason{background:linear-gradient(140deg,#e9d5b2,#c9a77c);border:1px solid #f0d99e;box-shadow:0 9px 18px #10060966}
+[data-step="3"] .reason span{color:#512b2d}
+[data-step="4"]:before{background:linear-gradient(180deg,#1a2535 0%,#9c766b 52%,#e0ad83 53%,#334e4b 54%,#172a2b 100%)}
+[data-step="4"]:after{background:linear-gradient(180deg,#121b2a55,#090b13a8)}
+[data-step="4"] .card{background:#e8d5b5ed;max-width:580px}
+[data-step="5"]:before{background:radial-gradient(ellipse at 50% 54%,#a85a3d 0 2%,#6d302b 16%,transparent 40%),radial-gradient(ellipse at 50% 50%,#493027,#170d12 70%)}
+[data-step="5"] .card{background:linear-gradient(145deg,#ead8b7,#f6e9cf);max-width:560px}
+[data-step="5"] .giftbox{transform:scale(1.22);margin:38px auto 35px}
+[data-step="5"] .giftbox.opening{transform:scale(1.22)}
+#giftReveal{background:#fff8ebdd;border:1px solid #d9b66f;padding:25px 14px 10px}
+@media(max-width:600px){
+.screen.active{padding:24px 14px 68px}
+.card{max-height:calc(100svh - 95px);padding:27px 22px;overflow-y:auto}
+.cover .card{transform:none}
+[data-step="1"] .letter p{font-size:17px}
+[data-step="2"] .photo{height:min(43svh,360px);width:min(280px,72vw)}
+[data-step="3"] .reason-grid{gap:9px}
+[data-step="3"] .reason{min-height:95px}
+[data-step="5"] .giftbox{transform:scale(1.05);margin:22px auto}
+.navbottom{bottom:7px}
+}
+@media(max-height:700px){.screen.active{padding-top:40px;padding-bottom:55px}.card{max-height:calc(100svh - 80px);padding:24px 28px}[data-step="1"] .letter p{font-size:16px;margin:7px auto}[data-step="2"] .photo{height:38svh}[data-step="3"] .reason{min-height:75px;padding:9px}[data-step="5"] .giftbox{margin:12px auto;transform:scale(.9)}}
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
@@ -35,7 +145,7 @@ main{width:min(900px,100%);flex:1;display:grid;place-items:center;position:relat
 <div class="topline"><div class="brand"><span class="brandmark">✦</span> Una Navidad para ti</div><div class="counter" id="counter">01 / 06</div></div>
 <div class="progress"><span id="progress"></span></div>
 <main>
-<section class="screen active cover" data-step="0"><div class="card"><div class="kicker">Una sorpresa hecha con amor</div><div class="orn">✧ ❄ ♡ ❄ ✧</div><div class="stamp">♥</div><h1>Feliz Navidad,<br><span>bonita.</span></h1><p>Esta Navidad quería regalarte algo diferente… así que preparé un pequeño recorrido con algunas cositas que quiero compartir contigo.</p><div class="rule"></div><button class="btn" data-next>Desatar el moño ✧</button><p class="small">Tómate tu tiempo. Hay una sorpresa al final.</p></div></section>
+<section class="screen active cover" data-step="0"><div class="card"><div class="kicker">PARA TI, CON TODO MI AMOR</div><div class="orn">✧ ❄ ♡ ❄ ✧</div><div class="stamp">♥</div><h1>Una carta<br><span>para ti.</span></h1><p>Esta Navidad quería regalarte algo diferente… así que preparé un pequeño recorrido con algunas cositas que quiero compartir contigo.</p><div class="rule"></div><button class="btn" data-next>Desatar el moño ✧</button><p class="small">Tómate tu tiempo. Hay una sorpresa al final.</p></div></section>
 <section class="screen" data-step="1"><div class="card"><div class="kicker">Primero, unas palabras para ti</div><div class="envelope"></div><h2>Una carta<br>desde el corazón</h2><div class="letter"><p>Quiero que sepas lo mucho que te quiero y lo feliz que me hace compartir mi vida contigo. Aunque a veces no podamos vernos tan seguido como quisiéramos, disfruto muchísimo cada momento que tenemos juntos.</p><p>Atesoro nuestros días, nuestras risas, las pláticas, las ocurrencias y hasta esos ratitos sencillos que quizá parecen cualquier cosa, pero que para mí significan muchísimo.</p><p>Me encanta todo lo que hemos ido construyendo, nuestra historia y la oportunidad de seguir creando recuerdos contigo. Gracias por ser tú, por estar y por hacer tan bonitos muchos de mis días.</p><p>Ojalá esta Navidad sea una más de tantas que podamos compartir. Y que nos espere un futuro lleno de momentos que todavía no imaginamos.</p></div><div class="actions"><button class="btn" data-next>Abrir nuestros recuerdos</button></div></div></section>
 <section class="screen" data-step="2"><div class="card"><div class="kicker">Momentos que guardo con cariño</div><h2>Nuestros recuerdos</h2><p class="small">Pequeños pedacitos de nuestra historia. Toca una foto para verla mejor.</p><div class="gallery" id="gallery" aria-live="polite"></div><div class="film-controls"><button id="filmPrev" aria-label="Foto anterior">‹</button><span class="film-count" id="filmCount">01 / 09</span><button id="filmNext" aria-label="Foto siguiente">›</button></div><div class="actions"><button class="btn" data-next>Seguir descubriendo</button></div></div></section>
 <section class="screen" data-step="3"><div class="card"><div class="kicker">Por si alguna vez lo olvidas</div><h2>Razones para quererte</h2><p class="small">Hay muchas más, pero aquí te dejo algunas. Abre cada corazón.</p><div class="reason-grid" id="reasons"></div><div class="actions"><button class="btn" data-next>Lo que aún nos espera</button></div></div></section>
