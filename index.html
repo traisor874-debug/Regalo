@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160d12">
+<title>Galería</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160d12}
+#pages{position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;background:#160d12;touch-action:pan-y}
+.page{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#160d12}
+.page.active{display:flex}
+.page img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+</style>
+</head>
+<body>
+<main id="pages" aria-label="Galería de fotografías">
+<section class="page active"><img src="fotos/portada.png" alt="Página 1" draggable="false"></section>
+<section class="page"><img src="fotos/carta.png" alt="Página 2" draggable="false"></section>
+<section class="page"><img src="fotos/mi-amor.png" alt="Página 3" draggable="false"></section>
+<section class="page"><img src="fotos/recuerdos.png" alt="Página 4" draggable="false"></section>
+<section class="page"><img src="fotos/razones.png" alt="Página 5" draggable="false"></section>
+<section class="page"><img src="fotos/futuro.png" alt="Página 6" draggable="false"></section>
+<section class="page"><img src="fotos/regalo.png" alt="Página 7" draggable="false"></section>
+<section class="page"><img src="fotos/revelacion.png" alt="Página 8" draggable="false"></section>
+<section class="page"><img src="fotos/cierre.png" alt="Página 9" draggable="false"></section>
+<section class="page"><img src="fotos/Foto-03.jpg" alt="Página 10" draggable="false"></section>
+<section class="page"><img src="fotos/foto-01.jpg" alt="Página 11" draggable="false"></section>
+<section class="page"><img src="fotos/foto-02.jpg" alt="Página 12" draggable="false"></section>
+<section class="page"><img src="fotos/foto-04.jpg" alt="Página 13" draggable="false"></section>
+<section class="page"><img src="fotos/foto-05.jpg" alt="Página 14" draggable="false"></section>
+<section class="page"><img src="fotos/foto-06.jpg" alt="Página 15" draggable="false"></section>
+<section class="page"><img src="fotos/foto-08.jpg" alt="Página 16" draggable="false"></section>
+<section class="page"><img src="fotos/foto-09.jpg" alt="Página 17" draggable="false"></section>
+<section class="page"><img src="fotos/foto-10.jpg" alt="Página 18" draggable="false"></section>
+</main>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+let current=0,startX=0,startY=0,tracking=false;
+function show(n){current=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>p.classList.toggle('active',i===current));}
+const root=document.getElementById('pages');
+root.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;startX=e.touches[0].clientX;startY=e.touches[0].clientY;tracking=true;},{passive:true});
+root.addEventListener('touchend',e=>{if(!tracking||!e.changedTouches.length)return;tracking=false;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.2)return;show(current+(dx<0?1:-1));},{passive:true});
+root.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1);});
+</script>
+</body>
+</html>
