@@ -15,7 +15,7 @@ body{font-family:Georgia,serif}
 .scene img.art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
 .hotspot{position:absolute;z-index:3;display:block;border:0;background:transparent;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
 .hotspot:focus-visible{outline:3px solid #f6d78d;outline-offset:3px;border-radius:10px}
-.cta{left:50%;top:84%;width:54%;height:7%;transform:translateX(-50%)}
+.cta{left:50%;top:77%;width:76%;height:19%;transform:translateX(-50%);z-index:10;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .arrow-left{left:4%;top:46%;width:15%;height:9%}
 .arrow-right{right:4%;top:46%;width:15%;height:9%}
 .card-hotspot{width:38%;height:14%}
@@ -24,7 +24,7 @@ body{font-family:Georgia,serif}
 .card5{left:10%;top:75%}.card6{right:10%;top:75%}
 .final-hotspot{left:12%;right:12%;bottom:3%;height:12%}
 #memory-photo{position:absolute;z-index:2;left:22%;top:29%;width:56%;height:39%;object-fit:cover;border:7px solid #f1dfc5;box-shadow:0 8px 28px #0008;display:none;pointer-events:none}
-@media(orientation:landscape){.scene img.art{object-fit:contain;background:#160d12}.hotspot.cta{top:82%;width:38%;height:10%}}
+@media(orientation:landscape){.scene img.art{object-fit:contain;background:#160d12}.hotspot.cta{top:77%;width:58%;height:19%}}
 </style>
 </head>
 <body>
@@ -42,7 +42,7 @@ body{font-family:Georgia,serif}
 <script>
 const scenes=[...document.querySelectorAll('.scene')];let current=0;
 function go(n){current=Math.max(0,Math.min(scenes.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===current));}
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.go))));
+document.querySelectorAll('[data-go]').forEach(b=>{b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(Number(b.dataset.go));});b.addEventListener('touchend',e=>{e.preventDefault();go(Number(b.dataset.go));},{passive:false});});
 const photos=['foto-01.jpg','foto-02.jpg','Foto-03.jpg','foto-04.jpg','foto-05.jpg','foto-06.jpg','foto-08.jpg','foto-09.jpg','foto-10.jpg'];
 let photoIndex=0;const photo=document.getElementById('memory-photo');
 function setPhoto(){photo.src='fotos/'+photos[photoIndex];photo.style.display='block';}
