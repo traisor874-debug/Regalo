@@ -143,6 +143,18 @@ body{font-family:Georgia,serif}
 /* Navegación exclusivamente por deslizamiento */
 .hotspot{display:none!important;pointer-events:none!important}
 .scene{touch-action:pan-y}
+
+/* Ocultar los botones que están impresos dentro de los PNG.
+   La navegación permanece únicamente por swipe horizontal. */
+.scene{isolation:isolate}
+.scene::after{
+ content:"";position:absolute;z-index:2;left:0;right:0;top:74%;height:18%;
+ background:linear-gradient(to bottom,rgba(22,13,18,.88),#160d12 68%,#160d12);
+ pointer-events:none;
+}
+.scene[data-scene="3"]::after{display:none}
+.scene[data-scene="4"]::after{display:none}
+.hotspot{display:none!important;pointer-events:none!important}
 </style>
 </head>
 <body>
