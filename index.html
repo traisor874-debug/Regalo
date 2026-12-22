@@ -84,6 +84,27 @@ body{font-family:Georgia,serif}
   transform:none!important;
   z-index:30!important;
 }
+
+/* Hotspots finales: coordenadas sobre el arte completo (object-fit:fill).
+   Portada y pantallas interiores usan posiciones distintas. */
+.scene[data-scene="0"] .hotspot.cta{
+  left:35%!important;top:77.5%!important;width:46%!important;height:6.2%!important;
+  transform:none!important;z-index:30!important;
+}
+.scene[data-scene="1"] .hotspot.cta,
+.scene[data-scene="2"] .hotspot.cta,
+.scene[data-scene="5"] .hotspot.cta,
+.scene[data-scene="6"] .hotspot.cta{
+  left:25%!important;top:66.5%!important;width:50%!important;height:5.2%!important;
+  transform:none!important;z-index:30!important;
+}
+@media(orientation:landscape){
+ .scene[data-scene="0"] .hotspot.cta{left:30%!important;top:77.5%!important;width:40%!important;height:7%!important}
+ .scene[data-scene="1"] .hotspot.cta,.scene[data-scene="2"] .hotspot.cta,
+ .scene[data-scene="5"] .hotspot.cta,.scene[data-scene="6"] .hotspot.cta{
+  left:32%!important;top:66.5%!important;width:36%!important;height:7%!important
+ }
+}
 </style>
 </head>
 <body>
