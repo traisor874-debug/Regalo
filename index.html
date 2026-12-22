@@ -12,11 +12,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160d12}
 .page{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#160d12}
 .page.active{display:flex}
 .page img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#swipe-hint{position:absolute;z-index:10;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:86%;padding:11px 16px;border-radius:999px;background:rgba(22,13,18,.78);border:1px solid rgba(255,239,214,.65);color:#fff7e9;font:15px Georgia,serif;text-align:center;box-shadow:0 4px 18px #0005;pointer-events:none;transition:opacity .35s ease}
+#swipe-hint.hidden{opacity:0}
 </style>
 </head>
 <body>
 <main id="pages" aria-label="Galería de fotografías">
-<section class="page active"><img src="fotos/portada.png" alt="Página 1" draggable="false"></section>
+<div id="swipe-hint" role="status">Desliza hacia la izquierda para ver la siguiente página</div><section class="page active"><img src="fotos/portada.png" alt="Página 1" draggable="false"></section>
 <section class="page"><img src="fotos/carta.png" alt="Página 2" draggable="false"></section>
 <section class="page"><img src="fotos/mi-amor.png" alt="Página 3" draggable="false"></section>
 <section class="page"><img src="fotos/recuerdos.png" alt="Página 4" draggable="false"></section>
@@ -38,11 +40,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160d12}
 <script>
 const pages=[...document.querySelectorAll('.page')];
 let current=0,startX=0,startY=0,tracking=false;
+const hint=document.getElementById('swipe-hint');
 function show(n){current=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>p.classList.toggle('active',i===current));}
+function hideHint(){hint.classList.add('hidden')}
 const root=document.getElementById('pages');
 root.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;startX=e.touches[0].clientX;startY=e.touches[0].clientY;tracking=true;},{passive:true});
-root.addEventListener('touchend',e=>{if(!tracking||!e.changedTouches.length)return;tracking=false;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.2)return;show(current+(dx<0?1:-1));},{passive:true});
-root.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1);});
+root.addEventListener('touchend',e=>{if(!tracking||!e.changedTouches.length)return;tracking=false;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.2)return;show(current+(dx<0?1:-1));hideHint();},{passive:true});
+root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){show(current+(e.key==='ArrowRight'?1:-1));hideHint();}});
 </script>
 </body>
 </html>
