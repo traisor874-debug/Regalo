@@ -9,170 +9,28 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160d12}
 body{font-family:Georgia,serif}
-#experience{position:fixed;inset:0;width:100%;height:100%;height:100dvh;background:#160d12;overflow:hidden}
-.scene{position:absolute;inset:0;display:none;width:100%;height:100%;overflow:hidden}
+#experience{position:fixed;inset:0;width:100%;height:100dvh;background:#160d12;overflow:hidden;touch-action:pan-y}
+.scene{position:absolute;inset:0;display:none;width:100%;height:100%;overflow:hidden;isolation:isolate}
 .scene.active{display:block}
-.scene img.art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
-.hotspot{position:absolute;z-index:3;display:block;border:0;background:transparent;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
-.hotspot:focus-visible{outline:3px solid #f6d78d;outline-offset:3px;border-radius:10px}
-.cta{left:50%;top:77%;width:76%;height:19%;transform:translateX(-50%);z-index:10;pointer-events:auto;-webkit-tap-highlight-color:transparent}
-.arrow-left{left:4%;top:46%;width:15%;height:9%}
-.arrow-right{right:4%;top:46%;width:15%;height:9%}
-.card-hotspot{width:38%;height:14%}
-.card1{left:10%;top:39%}.card2{right:10%;top:39%}
-.card3{left:10%;top:57%}.card4{right:10%;top:57%}
-.card5{left:10%;top:75%}.card6{right:10%;top:75%}
-.final-hotspot{left:12%;right:12%;bottom:3%;height:12%}
-#memory-photo{position:absolute;z-index:2;left:22%;top:29%;width:56%;height:39%;object-fit:cover;border:7px solid #f1dfc5;box-shadow:0 8px 28px #0008;display:none;pointer-events:none}
-@media(orientation:landscape){.scene img.art{object-fit:contain;background:#160d12}.hotspot.cta{top:77%;width:58%;height:19%}}
-
-/* Precise hit-area alignment with the printed CTA in each full-screen artwork */
-.scene[data-scene="0"] .hotspot.cta{
-  left:50%!important;top:79.5%!important;width:58%!important;height:7.2%!important;
-  transform:translateX(-50%)!important;z-index:20!important;
-}
-.scene[data-scene="1"] .hotspot.cta,
-.scene[data-scene="2"] .hotspot.cta,
-.scene[data-scene="5"] .hotspot.cta,
-.scene[data-scene="6"] .hotspot.cta{
-  left:50%!important;top:83%!important;width:58%!important;height:7%!important;
-  transform:translateX(-50%)!important;z-index:20!important;
-}
-@media(orientation:landscape){
- .scene[data-scene="0"] .hotspot.cta{top:79.5%!important;width:42%!important;height:8%!important}
- .scene[data-scene="1"] .hotspot.cta,
- .scene[data-scene="2"] .hotspot.cta,
- .scene[data-scene="5"] .hotspot.cta,
- .scene[data-scene="6"] .hotspot.cta{top:83%!important;width:42%!important;height:8%!important}
-}
-
-/* Individual hit boxes: each one is aligned to the artwork's printed control */
-.scene[data-scene="0"] .hotspot.cta{
- left:50%!important;top:79.6%!important;width:55%!important;height:6.4%!important;
- transform:translateX(-50%)!important
-}
-.scene[data-scene="1"] .hotspot.cta,
-.scene[data-scene="2"] .hotspot.cta,
-.scene[data-scene="5"] .hotspot.cta,
-.scene[data-scene="6"] .hotspot.cta{
- left:50%!important;top:87.2%!important;width:48%!important;height:5.8%!important;
- transform:translateX(-50%)!important
-}
-/* These scenes use their own artwork controls rather than a generic bottom button */
-.scene[data-scene="3"] .final-hotspot,
-.scene[data-scene="4"] .final-hotspot,
-.scene[data-scene="7"] .final-hotspot{
- left:50%!important;right:auto!important;top:88%!important;bottom:auto!important;
- width:46%!important;height:6%!important;transform:translateX(-50%)!important
-}
-.scene[data-scene="3"] .arrow-left{left:4%!important;top:44%!important;width:15%!important;height:10%!important}
-.scene[data-scene="3"] .arrow-right{right:4%!important;top:44%!important;width:15%!important;height:10%!important}
-@media(orientation:landscape){
- .scene[data-scene="0"] .hotspot.cta{top:79.6%!important;width:40%!important;height:7%!important}
- .scene[data-scene="1"] .hotspot.cta,.scene[data-scene="2"] .hotspot.cta,
- .scene[data-scene="5"] .hotspot.cta,.scene[data-scene="6"] .hotspot.cta{top:87.2%!important;width:36%!important;height:7%!important}
- .scene[data-scene="3"] .final-hotspot,.scene[data-scene="4"] .final-hotspot,
- .scene[data-scene="7"] .final-hotspot{top:88%!important;width:34%!important;height:7%!important}
-}
-
-/* Corrección medida sobre el botón impreso en fotos/portada.png */
-.scene[data-scene="0"] .hotspot.cta{
-  left:27%!important;
-  top:77.5%!important;
-  width:46%!important;
-  height:6.2%!important;
-  transform:none!important;
-  z-index:30!important;
-}
-
-/* Hotspots finales: coordenadas sobre el arte completo (object-fit:fill).
-   Portada y pantallas interiores usan posiciones distintas. */
-.scene[data-scene="0"] .hotspot.cta{
-  left:35%!important;top:77.5%!important;width:46%!important;height:6.2%!important;
-  transform:none!important;z-index:30!important;
-}
-.scene[data-scene="1"] .hotspot.cta,
-.scene[data-scene="2"] .hotspot.cta,
-.scene[data-scene="5"] .hotspot.cta,
-.scene[data-scene="6"] .hotspot.cta{
-  left:25%!important;top:66.5%!important;width:50%!important;height:5.2%!important;
-  transform:none!important;z-index:30!important;
-}
-@media(orientation:landscape){
- .scene[data-scene="0"] .hotspot.cta{left:30%!important;top:77.5%!important;width:40%!important;height:7%!important}
- .scene[data-scene="1"] .hotspot.cta,.scene[data-scene="2"] .hotspot.cta,
- .scene[data-scene="5"] .hotspot.cta,.scene[data-scene="6"] .hotspot.cta{
-  left:32%!important;top:66.5%!important;width:36%!important;height:7%!important
- }
-}
-
-/* Botones HTML visibles y funcionales: reemplazan visualmente los botones impresos */
-.hotspot.cta,.hotspot.final-hotspot{
-  display:flex!important;align-items:center;justify-content:center;
-  border:0!important;border-radius:999px!important;
-  background:#941d32!important;color:#fff!important;
-  box-shadow:0 5px 14px rgba(0,0,0,.24);
-  font-family:Georgia,serif!important;font-size:clamp(18px,4.5vw,27px)!important;
-  font-weight:700!important;line-height:1!important;
-  text-align:center;white-space:nowrap;padding:0 12px!important;
-  cursor:pointer;pointer-events:auto!important;
-}
-.hotspot.cta:active,.hotspot.final-hotspot:active{transform:scale(.97)!important}
-.scene[data-scene="0"] .hotspot.cta{left:27%!important;top:76.8%!important;width:46%!important;height:5.4%!important;transform:none!important}
-.scene[data-scene="1"] .hotspot.cta,
-.scene[data-scene="2"] .hotspot.cta,
-.scene[data-scene="5"] .hotspot.cta,
-.scene[data-scene="6"] .hotspot.cta{left:27%!important;top:66.7%!important;width:46%!important;height:5.4%!important;transform:none!important}
-.scene[data-scene="3"] .final-hotspot,
-.scene[data-scene="4"] .final-hotspot,
-.scene[data-scene="7"] .final-hotspot{left:27%!important;top:88%!important;width:46%!important;height:5.4%!important;bottom:auto!important;right:auto!important;transform:none!important}
-@media(orientation:landscape){
- .scene[data-scene="0"] .hotspot.cta{left:30%!important;top:76.8%!important;width:40%!important;height:8%!important}
- .scene[data-scene="1"] .hotspot.cta,.scene[data-scene="2"] .hotspot.cta,
- .scene[data-scene="5"] .hotspot.cta,.scene[data-scene="6"] .hotspot.cta{left:32%!important;top:66.7%!important;width:36%!important;height:8%!important}
- .scene[data-scene="3"] .final-hotspot,.scene[data-scene="4"] .final-hotspot,
- .scene[data-scene="7"] .final-hotspot{left:32%!important;top:88%!important;width:36%!important;height:8%!important}
-}
-
-.hotspot.arrow-left,.hotspot.arrow-right{
- display:flex!important;align-items:center;justify-content:center;
- color:#fff!important;background:#941d32dd!important;border:1px solid #f5dfc4!important;
- border-radius:50%!important;font:700 32px Georgia,serif!important;
-}
-
-/* Navegación exclusivamente por deslizamiento */
+.scene img.art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;z-index:0;user-select:none;-webkit-user-drag:none}
+/* Eliminar los botones impresos: parches opacos colocados sobre su ubicación real */
+.scene::after{content:"";position:absolute;z-index:3;pointer-events:none;left:0;width:100%;height:10%;background:#160d12}
+.scene[data-scene="0"]::after{top:77.5%;height:9%}
+.scene[data-scene="1"]::after,.scene[data-scene="2"]::after{top:66%;height:9%}
+.scene[data-scene="3"]::after{top:86%;height:9%}
+.scene[data-scene="4"]::after{top:86%;height:9%}
+.scene[data-scene="5"]::after,.scene[data-scene="6"]::after{top:66%;height:9%}
+.scene[data-scene="7"]::after{top:86%;height:9%}
 .hotspot{display:none!important;pointer-events:none!important}
-.scene{touch-action:pan-y}
-
-
-/* Quitar controles originales de las ilustraciones sin tapar media pantalla */
-.hotspot{display:none!important;pointer-events:none!important}
-.scene{isolation:isolate}
-.scene[data-scene="0"]::after,
-.scene[data-scene="1"]::after,
-.scene[data-scene="2"]::after,
-.scene[data-scene="5"]::after,
-.scene[data-scene="6"]::after{
- content:"";position:absolute;z-index:2;left:24%;top:64.8%;width:52%;height:8%;
- background:rgba(30,19,22,.94);border-radius:999px;filter:blur(10px);
- pointer-events:none;
-}
-.scene[data-scene="3"]::after{
- content:"";position:absolute;z-index:2;left:24%;top:85.5%;width:52%;height:9%;
- background:rgba(30,19,22,.9);border-radius:999px;filter:blur(12px);pointer-events:none;
-}
-.scene[data-scene="4"]::after,
-.scene[data-scene="7"]::after{
- content:"";position:absolute;z-index:2;left:24%;top:85.5%;width:52%;height:9%;
- background:rgba(30,19,22,.9);border-radius:999px;filter:blur(12px);pointer-events:none;
-}
-.photo-control{
- position:absolute;z-index:5;top:46%;width:34px;height:34px;border:0;border-radius:50%;
- background:rgba(135,24,47,.82);color:#fff;font:700 24px Georgia,serif;
- display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0006;
-}
+.photo-control{position:absolute;z-index:5;top:46%;width:30px;height:30px;border:0;border-radius:50%;background:rgba(135,24,47,.82);color:#fff;font:700 22px Georgia,serif;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0006;padding:0}
 .photo-control.prev{left:7%}.photo-control.next{right:7%}
-
+#memory-photo{position:absolute;z-index:2;left:22%;top:29%;width:56%;height:39%;object-fit:cover;border:7px solid #f1dfc5;box-shadow:0 8px 28px #0008;display:none;pointer-events:none}
+@media(orientation:landscape){
+ .scene img.art{object-fit:contain;background:#160d12}
+ .scene[data-scene="0"]::after{top:77%;height:11%}
+ .scene[data-scene="1"]::after,.scene[data-scene="2"]::after,.scene[data-scene="5"]::after,.scene[data-scene="6"]::after{top:66%;height:11%}
+ .scene[data-scene="3"]::after,.scene[data-scene="4"]::after,.scene[data-scene="7"]::after{top:85%;height:11%}
+}
 </style>
 </head>
 <body>
@@ -212,8 +70,11 @@ document.getElementById('experience').addEventListener('touchend',e=>{
  if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.2)return;
  go(dx<0?current+1:current-1);
 },{passive:true});
-document.getElementById('experience').addEventListener('click',e=>{
- if(e.target.closest('button'))e.preventDefault();
+document.getElementById('memory-prev').addEventListener('click',()=>{
+ photoIndex=(photoIndex+photos.length-1)%photos.length;setPhoto();
+});
+document.getElementById('memory-next').addEventListener('click',()=>{
+ photoIndex=(photoIndex+1)%photos.length;setPhoto();
 });
 </script>
 </body></html>
