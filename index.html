@@ -38,14 +38,16 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160d12}
 }
 
 .final-page .claim-gift{
- position:absolute;z-index:8;left:50%;top:84%;transform:translateX(-50%);
- display:flex;align-items:center;justify-content:center;
- width:min(72%,340px);min-height:54px;padding:12px 20px;
- border-radius:999px;background:#941d32;color:#fff7e9;
- border:2px solid rgba(255,235,210,.8);
- box-shadow:0 5px 16px rgba(0,0,0,.38);
- font:700 clamp(17px,4.5vw,23px) Georgia,serif;
- text-decoration:none;text-align:center;white-space:nowrap;
+ position:absolute!important;z-index:50!important;
+ left:50%!important;right:auto!important;top:auto!important;bottom:calc(5% + env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:min(78%,360px)!important;min-height:58px!important;padding:14px 22px!important;
+ border-radius:999px!important;background:#941d32!important;color:#fff7e9!important;
+ border:2px solid #f5dfc4!important;box-shadow:0 5px 18px rgba(0,0,0,.55)!important;
+ font:700 clamp(17px,4.5vw,23px) Georgia,serif!important;
+ text-decoration:none!important;text-align:center!important;white-space:nowrap!important;
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
 }
 .final-page .claim-gift:active{transform:translateX(-50%) scale(.97)}
 </style>
