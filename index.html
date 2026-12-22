@@ -144,17 +144,35 @@ body{font-family:Georgia,serif}
 .hotspot{display:none!important;pointer-events:none!important}
 .scene{touch-action:pan-y}
 
-/* Ocultar los botones que están impresos dentro de los PNG.
-   La navegación permanece únicamente por swipe horizontal. */
+
+/* Quitar controles originales de las ilustraciones sin tapar media pantalla */
+.hotspot{display:none!important;pointer-events:none!important}
 .scene{isolation:isolate}
-.scene::after{
- content:"";position:absolute;z-index:2;left:0;right:0;top:74%;height:18%;
- background:linear-gradient(to bottom,rgba(22,13,18,.88),#160d12 68%,#160d12);
+.scene[data-scene="0"]::after,
+.scene[data-scene="1"]::after,
+.scene[data-scene="2"]::after,
+.scene[data-scene="5"]::after,
+.scene[data-scene="6"]::after{
+ content:"";position:absolute;z-index:2;left:24%;top:64.8%;width:52%;height:8%;
+ background:rgba(30,19,22,.94);border-radius:999px;filter:blur(10px);
  pointer-events:none;
 }
-.scene[data-scene="3"]::after{display:none}
-.scene[data-scene="4"]::after{display:none}
-.hotspot{display:none!important;pointer-events:none!important}
+.scene[data-scene="3"]::after{
+ content:"";position:absolute;z-index:2;left:24%;top:85.5%;width:52%;height:9%;
+ background:rgba(30,19,22,.9);border-radius:999px;filter:blur(12px);pointer-events:none;
+}
+.scene[data-scene="4"]::after,
+.scene[data-scene="7"]::after{
+ content:"";position:absolute;z-index:2;left:24%;top:85.5%;width:52%;height:9%;
+ background:rgba(30,19,22,.9);border-radius:999px;filter:blur(12px);pointer-events:none;
+}
+.photo-control{
+ position:absolute;z-index:5;top:46%;width:34px;height:34px;border:0;border-radius:50%;
+ background:rgba(135,24,47,.82);color:#fff;font:700 24px Georgia,serif;
+ display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0006;
+}
+.photo-control.prev{left:7%}.photo-control.next{right:7%}
+
 </style>
 </head>
 <body>
@@ -162,7 +180,7 @@ body{font-family:Georgia,serif}
 <section class="scene active" data-scene="0"><img class="art" src="fotos/portada.png" alt="Un regalo para ti"><button class="hotspot cta" data-go="1" aria-label="Abrir regalo">Abrir regalo</button></section>
 <section class="scene" data-scene="1"><img class="art" src="fotos/carta.png" alt="Una carta para ti"><button class="hotspot cta" data-go="2" aria-label="Leer carta">Leer carta</button></section>
 <section class="scene" data-scene="2"><img class="art" src="fotos/mi-amor.png" alt="Mi amor, una carta para ti"><button class="hotspot cta" data-go="3" aria-label="Continuar">Continuar</button></section>
-<section class="scene" data-scene="3"><img class="art" src="fotos/recuerdos.png" alt="Nuestros recuerdos"><img id="memory-photo" alt="Fotografía de nuestros recuerdos"><button class="hotspot arrow-left" id="memory-prev" aria-label="Fotografía anterior">‹</button><button class="hotspot arrow-right" id="memory-next" aria-label="Fotografía siguiente">›</button><button class="hotspot final-hotspot" data-go="4" aria-label="Ver recuerdos">Ver recuerdos</button></section>
+<section class="scene" data-scene="3"><img class="art" src="fotos/recuerdos.png" alt="Nuestros recuerdos"><img id="memory-photo" alt="Fotografía de nuestros recuerdos"><button class="photo-control prev" id="memory-prev" aria-label="Fotografía anterior">‹</button><button class="photo-control next" id="memory-next" aria-label="Fotografía siguiente">›</button><button class="hotspot final-hotspot" data-go="4" aria-label="Ver recuerdos">Ver recuerdos</button></section>
 <section class="scene" data-scene="4"><img class="art" src="fotos/razones.png" alt="Razones por las que te quiero"><button class="hotspot final-hotspot" data-go="5" aria-label="Continuar">Continuar</button></section>
 <section class="scene" data-scene="5"><img class="art" src="fotos/futuro.png" alt="Nuestro futuro"><button class="hotspot cta" data-go="6" aria-label="Continuar">Continuar</button></section>
 <section class="scene" data-scene="6"><img class="art" src="fotos/regalo.png" alt="Y ahora, tu regalo"><button class="hotspot cta" data-go="7" aria-label="Ver regalo">Ver regalo</button></section>
@@ -192,11 +210,7 @@ document.getElementById('experience').addEventListener('touchend',e=>{
  const dx=e.changedTouches[0].clientX-startX;
  const dy=e.changedTouches[0].clientY-startY;
  if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.2)return;
- if(current===3){
-  photoIndex=(photoIndex+(dx<0?1:photos.length-1))%photos.length;
-  setPhoto();return;
- }
- if(dx<0)go(current+1);else go(current-1);
+ go(dx<0?current+1:current-1);
 },{passive:true});
 document.getElementById('experience').addEventListener('click',e=>{
  if(e.target.closest('button'))e.preventDefault();
