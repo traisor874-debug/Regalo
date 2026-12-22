@@ -139,6 +139,10 @@ body{font-family:Georgia,serif}
  color:#fff!important;background:#941d32dd!important;border:1px solid #f5dfc4!important;
  border-radius:50%!important;font:700 32px Georgia,serif!important;
 }
+
+/* Navegación exclusivamente por deslizamiento */
+.hotspot{display:none!important;pointer-events:none!important}
+.scene{touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -153,18 +157,37 @@ body{font-family:Georgia,serif}
 <section class="scene" data-scene="7"><img class="art" src="fotos/revelacion.png" alt="Tu regalo de Navidad"><button class="hotspot final-hotspot" data-go="8" aria-label="Descubrir regalo">Descubrir regalo</button></section>
 <section class="scene" data-scene="8"><img class="art" src="fotos/cierre.png" alt="Gracias por estar en mi vida"></section>
 </main>
+
 <script>
-const scenes=[...document.querySelectorAll('.scene')];let current=0;
-function go(n){current=Math.max(0,Math.min(scenes.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===current));}
-document.querySelectorAll('[data-go]').forEach(b=>{b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(Number(b.dataset.go));});b.addEventListener('touchend',e=>{e.preventDefault();go(Number(b.dataset.go));},{passive:false});});
+const scenes=[...document.querySelectorAll('.scene')];
+let current=0;
+function go(n){
+ current=Math.max(0,Math.min(scenes.length-1,n));
+ scenes.forEach((scene,i)=>scene.classList.toggle('active',i===current));
+}
 const photos=['foto-01.jpg','foto-02.jpg','Foto-03.jpg','foto-04.jpg','foto-05.jpg','foto-06.jpg','foto-08.jpg','foto-09.jpg','foto-10.jpg'];
-let photoIndex=0;const photo=document.getElementById('memory-photo');
+let photoIndex=0;
+const photo=document.getElementById('memory-photo');
 function setPhoto(){photo.src='fotos/'+photos[photoIndex];photo.style.display='block';}
-document.getElementById('memory-prev').addEventListener('click',()=>{photoIndex=(photoIndex+photos.length-1)%photos.length;setPhoto()});
-document.getElementById('memory-next').addEventListener('click',()=>{photoIndex=(photoIndex+1)%photos.length;setPhoto()});
-document.querySelector('[data-scene="3"]').addEventListener('transitionstart',()=>{});
-document.querySelectorAll('.card-hotspot').forEach((b,i)=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed','true');b.style.background='rgba(255,239,205,.18)';}));
-let startX=0;document.querySelector('[data-scene="3"]').addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});
-document.querySelector('[data-scene="3"]').addEventListener('touchend',e=>{if(!scenes[3].classList.contains('active'))return;const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45){photoIndex=(photoIndex+(dx<0?1:photos.length-1))%photos.length;setPhoto();}},{passive:true});
+let startX=0,startY=0,tracking=false;
+document.getElementById('experience').addEventListener('touchstart',e=>{
+ if(e.touches.length!==1)return;
+ startX=e.touches[0].clientX;startY=e.touches[0].clientY;tracking=true;
+},{passive:true});
+document.getElementById('experience').addEventListener('touchend',e=>{
+ if(!tracking||!e.changedTouches.length)return;
+ tracking=false;
+ const dx=e.changedTouches[0].clientX-startX;
+ const dy=e.changedTouches[0].clientY-startY;
+ if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.2)return;
+ if(current===3){
+  photoIndex=(photoIndex+(dx<0?1:photos.length-1))%photos.length;
+  setPhoto();return;
+ }
+ if(dx<0)go(current+1);else go(current-1);
+},{passive:true});
+document.getElementById('experience').addEventListener('click',e=>{
+ if(e.target.closest('button'))e.preventDefault();
+});
 </script>
 </body></html>
