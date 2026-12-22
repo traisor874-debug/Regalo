@@ -36,6 +36,18 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160d12}
  color:#fff5e7!important;font:clamp(15px,4vw,23px) Georgia,serif!important;
  white-space:nowrap!important;text-shadow:0 2px 5px #000!important;
 }
+
+.final-page .claim-gift{
+ position:absolute;z-index:8;left:50%;top:84%;transform:translateX(-50%);
+ display:flex;align-items:center;justify-content:center;
+ width:min(72%,340px);min-height:54px;padding:12px 20px;
+ border-radius:999px;background:#941d32;color:#fff7e9;
+ border:2px solid rgba(255,235,210,.8);
+ box-shadow:0 5px 16px rgba(0,0,0,.38);
+ font:700 clamp(17px,4.5vw,23px) Georgia,serif;
+ text-decoration:none;text-align:center;white-space:nowrap;
+}
+.final-page .claim-gift:active{transform:translateX(-50%) scale(.97)}
 </style>
 </head>
 <body>
@@ -54,7 +66,10 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160d12}
 <section class="page"><img src="fotos/futuro.png" alt="Página 6" draggable="false"></section>
 <section class="page"><img src="fotos/regalo.png" alt="Página 7" draggable="false"></section>
 <section class="page"><img src="fotos/revelacion.png" alt="Página 8" draggable="false"></section>
-<section class="page"><img src="fotos/cierre.png" alt="Página 9" draggable="false"></section>
+<section class="page final-page">
+<img src="fotos/cierre.png" alt="Página 9" draggable="false">
+<a class="claim-gift" href="https://wa.me/526641216889?text=Holaaa%20%E2%9D%A4%EF%B8%8F%20Vengo%20a%20reclamar%20mi%20regalo%20de%20Navidad%20%F0%9F%8E%81" target="_blank" rel="noopener noreferrer">Reclamar mi regalo 🎁</a>
+</section>
 
 </main>
 <script>
