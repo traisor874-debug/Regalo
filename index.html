@@ -25,6 +25,26 @@ body{font-family:Georgia,serif}
 .final-hotspot{left:12%;right:12%;bottom:3%;height:12%}
 #memory-photo{position:absolute;z-index:2;left:22%;top:29%;width:56%;height:39%;object-fit:cover;border:7px solid #f1dfc5;box-shadow:0 8px 28px #0008;display:none;pointer-events:none}
 @media(orientation:landscape){.scene img.art{object-fit:contain;background:#160d12}.hotspot.cta{top:77%;width:58%;height:19%}}
+
+/* Precise hit-area alignment with the printed CTA in each full-screen artwork */
+.scene[data-scene="0"] .hotspot.cta{
+  left:50%!important;top:79.5%!important;width:58%!important;height:7.2%!important;
+  transform:translateX(-50%)!important;z-index:20!important;
+}
+.scene[data-scene="1"] .hotspot.cta,
+.scene[data-scene="2"] .hotspot.cta,
+.scene[data-scene="5"] .hotspot.cta,
+.scene[data-scene="6"] .hotspot.cta{
+  left:50%!important;top:83%!important;width:58%!important;height:7%!important;
+  transform:translateX(-50%)!important;z-index:20!important;
+}
+@media(orientation:landscape){
+ .scene[data-scene="0"] .hotspot.cta{top:79.5%!important;width:42%!important;height:8%!important}
+ .scene[data-scene="1"] .hotspot.cta,
+ .scene[data-scene="2"] .hotspot.cta,
+ .scene[data-scene="5"] .hotspot.cta,
+ .scene[data-scene="6"] .hotspot.cta{top:83%!important;width:42%!important;height:8%!important}
+}
 </style>
 </head>
 <body>
