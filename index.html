@@ -133,18 +133,24 @@ body{font-family:Georgia,serif}
  .scene[data-scene="3"] .final-hotspot,.scene[data-scene="4"] .final-hotspot,
  .scene[data-scene="7"] .final-hotspot{left:32%!important;top:88%!important;width:36%!important;height:8%!important}
 }
+
+.hotspot.arrow-left,.hotspot.arrow-right{
+ display:flex!important;align-items:center;justify-content:center;
+ color:#fff!important;background:#941d32dd!important;border:1px solid #f5dfc4!important;
+ border-radius:50%!important;font:700 32px Georgia,serif!important;
+}
 </style>
 </head>
 <body>
 <main id="experience" aria-label="Experiencia navideña">
-<section class="scene active" data-scene="0"><img class="art" src="fotos/portada.png" alt="Un regalo para ti"><button class="hotspot cta" data-go="1">Abrir regalo aria-label="Abrir regalo"></button></section>
-<section class="scene" data-scene="1"><img class="art" src="fotos/carta.png" alt="Una carta para ti"><button class="hotspot cta" data-go="2">Leer carta aria-label="Leer carta"></button></section>
-<section class="scene" data-scene="2"><img class="art" src="fotos/mi-amor.png" alt="Mi amor, una carta para ti"><button class="hotspot cta" data-go="3">Continuar aria-label="Continuar"></button></section>
-<section class="scene" data-scene="3"><img class="art" src="fotos/recuerdos.png" alt="Nuestros recuerdos"><img id="memory-photo" alt="Fotografía de nuestros recuerdos"><button class="hotspot arrow-left" id="memory-prev" aria-label="Fotografía anterior"></button><button class="hotspot arrow-right" id="memory-next" aria-label="Fotografía siguiente"></button><button class="hotspot final-hotspot" data-go="4">Ver recuerdos aria-label="Continuar"></button></section>
-<section class="scene" data-scene="4"><img class="art" src="fotos/razones.png" alt="Razones por las que te quiero"><button class="hotspot card-hotspot card1" aria-label="Por tu compañía"></button><button class="hotspot card-hotspot card2" aria-label="Por tus ocurrencias"></button><button class="hotspot card-hotspot card3" aria-label="Por cómo me haces sentir"></button><button class="hotspot card-hotspot card4" aria-label="Por todo lo que compartimos"></button><button class="hotspot card-hotspot card5" aria-label="Por tu paciencia"></button><button class="hotspot card-hotspot card6" aria-label="Y por muchas cosas más"></button><button class="hotspot final-hotspot" data-go="5">Continuar aria-label="Continuar"></button></section>
-<section class="scene" data-scene="5"><img class="art" src="fotos/futuro.png" alt="Nuestro futuro"><button class="hotspot cta" data-go="6">Continuar aria-label="Continuar"></button></section>
-<section class="scene" data-scene="6"><img class="art" src="fotos/regalo.png" alt="Y ahora, tu regalo"><button class="hotspot cta" data-go="7">Ver regalo aria-label="Abrir regalo"></button></section>
-<section class="scene" data-scene="7"><img class="art" src="fotos/revelacion.png" alt="Tu regalo de Navidad"><button class="hotspot final-hotspot" data-go="8">Descubrir regalo aria-label="Continuar"></button></section>
+<section class="scene active" data-scene="0"><img class="art" src="fotos/portada.png" alt="Un regalo para ti"><button class="hotspot cta" data-go="1" aria-label="Abrir regalo">Abrir regalo</button></section>
+<section class="scene" data-scene="1"><img class="art" src="fotos/carta.png" alt="Una carta para ti"><button class="hotspot cta" data-go="2" aria-label="Leer carta">Leer carta</button></section>
+<section class="scene" data-scene="2"><img class="art" src="fotos/mi-amor.png" alt="Mi amor, una carta para ti"><button class="hotspot cta" data-go="3" aria-label="Continuar">Continuar</button></section>
+<section class="scene" data-scene="3"><img class="art" src="fotos/recuerdos.png" alt="Nuestros recuerdos"><img id="memory-photo" alt="Fotografía de nuestros recuerdos"><button class="hotspot arrow-left" id="memory-prev" aria-label="Fotografía anterior">‹</button><button class="hotspot arrow-right" id="memory-next" aria-label="Fotografía siguiente">›</button><button class="hotspot final-hotspot" data-go="4" aria-label="Ver recuerdos">Ver recuerdos</button></section>
+<section class="scene" data-scene="4"><img class="art" src="fotos/razones.png" alt="Razones por las que te quiero"><button class="hotspot final-hotspot" data-go="5" aria-label="Continuar">Continuar</button></section>
+<section class="scene" data-scene="5"><img class="art" src="fotos/futuro.png" alt="Nuestro futuro"><button class="hotspot cta" data-go="6" aria-label="Continuar">Continuar</button></section>
+<section class="scene" data-scene="6"><img class="art" src="fotos/regalo.png" alt="Y ahora, tu regalo"><button class="hotspot cta" data-go="7" aria-label="Ver regalo">Ver regalo</button></section>
+<section class="scene" data-scene="7"><img class="art" src="fotos/revelacion.png" alt="Tu regalo de Navidad"><button class="hotspot final-hotspot" data-go="8" aria-label="Descubrir regalo">Descubrir regalo</button></section>
 <section class="scene" data-scene="8"><img class="art" src="fotos/cierre.png" alt="Gracias por estar en mi vida"></section>
 </main>
 <script>
