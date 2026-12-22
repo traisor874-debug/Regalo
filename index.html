@@ -226,6 +226,19 @@ linear-gradient(180deg,#101827 0%,#25384a 43%,#6c7b82 68%,#d9d3c7 100%)!importan
 .navbottom{display:none!important}
 #giftbox,#giftReveal,#reveal{display:none!important}
 @media(max-width:600px){.screen{background-size:100% 100%!important}.screen .card .btn{bottom:8%!important;min-width:170px!important}}
+
+/* Real user photos inside the illustrated film frame */
+[data-step="3"] .card .gallery{display:flex!important;position:absolute!important;left:50%!important;top:46%!important;transform:translate(-50%,-50%)!important;width:min(54vw,390px)!important;height:min(35vh,520px)!important;margin:0!important;z-index:4!important;pointer-events:auto!important}
+[data-step="3"] .card .photo{display:none!important;width:100%!important;height:100%!important;aspect-ratio:4/5!important;padding:7px 7px 25px!important;background:#f1dfc4!important;border:2px solid #b18b58!important;box-shadow:0 10px 35px #0009!important}
+[data-step="3"] .card .photo.current{display:block!important}
+[data-step="3"] .card .film-controls{display:flex!important;position:absolute!important;left:50%!important;top:70%!important;transform:translateX(-50%)!important;z-index:5!important;pointer-events:auto!important}
+[data-step="3"] .card .film-controls button{opacity:.96!important;background:#4b241d!important;color:#f8e6c6!important;border-color:#d8b66f!important}
+[data-step="3"] .card .film-count{color:#f8e6c6!important;text-shadow:0 2px 4px #000}
+[data-step="3"] .card>.btn{bottom:8%!important}
+@media(max-width:600px){
+[data-step="3"] .card .gallery{width:56vw!important;height:32vh!important;top:46%!important}
+[data-step="3"] .card .film-controls{top:68%!important}
+}
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
