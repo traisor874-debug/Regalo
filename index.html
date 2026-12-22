@@ -239,6 +239,15 @@ linear-gradient(180deg,#101827 0%,#25384a 43%,#6c7b82 68%,#d9d3c7 100%)!importan
 [data-step="3"] .card .gallery{width:56vw!important;height:32vh!important;top:46%!important}
 [data-step="3"] .card .film-controls{top:68%!important}
 }
+
+/* Hotfix: keep Canva artwork crisp; align invisible tap targets with printed CTA artwork */
+.screen.active{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}
+@keyframes sceneIn{from{opacity:1;transform:none;filter:none}to{opacity:1;transform:none;filter:none}}
+@keyframes sceneReveal{from{opacity:1;filter:none;transform:none}to{opacity:1;filter:none;transform:none}}
+.screen{filter:none!important}
+.screen .card .btn{bottom:18%!important;min-height:54px!important;opacity:0!important;color:transparent!important;background:transparent!important;border:0!important;box-shadow:none!important;min-width:48%!important}
+.screen .card .btn:hover,.screen .card .btn:active{background:transparent!important;transform:translateX(-50%)!important}
+@media(max-width:600px){.screen .card .btn{bottom:18%!important;min-width:54%!important;min-height:58px!important}}
 </style></head>
 <body>
 <div class="lights" aria-hidden="true"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
