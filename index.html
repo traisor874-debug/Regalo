@@ -45,6 +45,35 @@ body{font-family:Georgia,serif}
  .scene[data-scene="5"] .hotspot.cta,
  .scene[data-scene="6"] .hotspot.cta{top:83%!important;width:42%!important;height:8%!important}
 }
+
+/* Individual hit boxes: each one is aligned to the artwork's printed control */
+.scene[data-scene="0"] .hotspot.cta{
+ left:50%!important;top:79.6%!important;width:55%!important;height:6.4%!important;
+ transform:translateX(-50%)!important
+}
+.scene[data-scene="1"] .hotspot.cta,
+.scene[data-scene="2"] .hotspot.cta,
+.scene[data-scene="5"] .hotspot.cta,
+.scene[data-scene="6"] .hotspot.cta{
+ left:50%!important;top:87.2%!important;width:48%!important;height:5.8%!important;
+ transform:translateX(-50%)!important
+}
+/* These scenes use their own artwork controls rather than a generic bottom button */
+.scene[data-scene="3"] .final-hotspot,
+.scene[data-scene="4"] .final-hotspot,
+.scene[data-scene="7"] .final-hotspot{
+ left:50%!important;right:auto!important;top:88%!important;bottom:auto!important;
+ width:46%!important;height:6%!important;transform:translateX(-50%)!important
+}
+.scene[data-scene="3"] .arrow-left{left:4%!important;top:44%!important;width:15%!important;height:10%!important}
+.scene[data-scene="3"] .arrow-right{right:4%!important;top:44%!important;width:15%!important;height:10%!important}
+@media(orientation:landscape){
+ .scene[data-scene="0"] .hotspot.cta{top:79.6%!important;width:40%!important;height:7%!important}
+ .scene[data-scene="1"] .hotspot.cta,.scene[data-scene="2"] .hotspot.cta,
+ .scene[data-scene="5"] .hotspot.cta,.scene[data-scene="6"] .hotspot.cta{top:87.2%!important;width:36%!important;height:7%!important}
+ .scene[data-scene="3"] .final-hotspot,.scene[data-scene="4"] .final-hotspot,
+ .scene[data-scene="7"] .final-hotspot{top:88%!important;width:34%!important;height:7%!important}
+}
 </style>
 </head>
 <body>
