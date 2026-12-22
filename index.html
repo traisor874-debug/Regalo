@@ -22,6 +22,20 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160d12}
 .memory-arrow{position:absolute;z-index:4;top:46%;width:9%;height:6.5%;min-width:30px;min-height:34px;border:0;border-radius:50%;background:rgba(143,25,49,.92);color:#fff;font:700 clamp(19px,5vw,28px) Georgia,serif;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0005;padding:0;cursor:pointer;touch-action:manipulation}
 .memory-arrow.prev{left:5%}.memory-arrow.next{right:5%}
 .memory-count{position:absolute;z-index:4;left:50%;top:79%;transform:translateX(-50%);color:#fff5e7;font:clamp(16px,4vw,24px) Georgia,serif;text-shadow:0 2px 5px #000}
+
+/* Cubrir por completo el contador que está impreso en recuerdos.png */
+.memory-page .memory-count-mask{
+ position:absolute!important;z-index:5!important;
+ left:34%!important;top:76.8%!important;width:32%!important;height:6.8%!important;
+ background:#160d12!important;opacity:1!important;border:0!important;border-radius:0!important;
+ pointer-events:none!important;
+}
+.memory-page .memory-count{
+ position:absolute!important;z-index:6!important;
+ left:50%!important;top:78.1%!important;transform:translateX(-50%)!important;
+ color:#fff5e7!important;font:clamp(15px,4vw,23px) Georgia,serif!important;
+ white-space:nowrap!important;text-shadow:0 2px 5px #000!important;
+}
 </style>
 </head>
 <body>
