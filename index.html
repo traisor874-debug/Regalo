@@ -34,7 +34,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#160d12}
 <img id="memory-photo" class="memory-photo" src="fotos/foto-01.jpg" alt="Fotografía de nuestros recuerdos">
 <button class="memory-arrow prev" id="memory-prev" aria-label="Fotografía anterior">‹</button>
 <button class="memory-arrow next" id="memory-next" aria-label="Fotografía siguiente">›</button>
-<div id="memory-count" class="memory-count" aria-live="polite">1 / 9</div>
+<div class="memory-count-mask" aria-hidden="true"></div><div id="memory-count" class="memory-count" aria-live="polite">Imagen 1 de 9</div>
 </section>
 <section class="page"><img src="fotos/razones.png" alt="Página 5" draggable="false"></section>
 <section class="page"><img src="fotos/futuro.png" alt="Página 6" draggable="false"></section>
@@ -56,7 +56,7 @@ const memoryCount=document.getElementById('memory-count');
 function changePhoto(step){
  photoIndex=(photoIndex+step+photos.length)%photos.length;
  memoryPhoto.src='fotos/'+photos[photoIndex];
- memoryCount.textContent=(photoIndex+1)+' / '+photos.length;
+ memoryCount.textContent='Imagen '+(photoIndex+1)+' de '+photos.length;
 }
 document.getElementById('memory-prev').addEventListener('click',()=>changePhoto(-1));
 document.getElementById('memory-next').addEventListener('click',()=>changePhoto(1));
